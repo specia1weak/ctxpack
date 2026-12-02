@@ -1,0 +1,19 @@
+[project]
+name = "ctxpack"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "lxogri@macAir", email = "lxogri@foxmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "markdown>=3.11.4",
+]
+
+[project.scripts] # 命令行映射到函数
+ctx = "ctxpack.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.10.4,<0.11.0"]
+build-backend = "uv_build"
