@@ -1,25 +1,13 @@
-from collections.abc import Callable
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any
+from collections.abc import Sequence
 
-
-@dataclass
-class ContextPayload:
-    source_path: Path | None
-    content: str
-    has_local_media: bool = False
-    media_paths: list[Path] = field(default_factory=list)
-    metadata: dict[str, Any] = field(default_factory=dict)
-
-
-Middleware = Callable[[ContextPayload], ContextPayload]
+from ctxpack.models import ContextBundle
+from ctxpack.protocols import Middleware
 
 
 def run_pipeline(
-    payload: ContextPayload,
-    middlewares: list[Middleware] | None = None,
-) -> ContextPayload:
-    for mw in middlewares or []:
-        payload = mw(payload)
-    return payload
+    bundle: ContextBundle,
+    middlewares: Sequence[Middleware] | None = None,
+) -> ContextBundle:
+    for mw in middlewares or ():
+        bundle = mw(bundle)
+    return bundle

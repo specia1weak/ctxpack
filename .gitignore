@@ -1,10 +1,32 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
+*$py.class
 build/
 dist/
 wheels/
 *.egg-info
 
+# Test & linter caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
 # Virtual environments
-.venv
+.venv/
+venv/
+
+# macOS & IDE
+.DS_Store
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources/
+.idea/dataSources.local.xml
+
+# Generated outputs & scratch artifacts
+repomix-output.xml
+*-repomix.*
+playground/outputs/
